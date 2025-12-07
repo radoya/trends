@@ -54,7 +54,8 @@ app = FastAPI(
     title="PyTrends API",
     description="API to fetch Google Trends data for n8n workflows",
     version="1.0.0",
-    lifespan=lifespan
+    lifespan=lifespan,
+    root_path="/trends"  # Path prefix for subdirectory deployment
 )
 
 # CORS Middleware

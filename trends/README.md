@@ -105,35 +105,18 @@ To use this in n8n, use the **HTTP Request** node:
 
 ## Deployment
 
-### Option 1: Systemd (Recommended for VPS)
+For detailed deployment instructions, see [DEPLOYMENT.md](DEPLOYMENT.md).
 
-1. Edit `deployment/trends-api.service` to match your paths and user.
-2. Copy to systemd directory:
-   ```bash
-   sudo cp deployment/trends-api.service /etc/systemd/system/
-   ```
-3. Enable and start:
-   ```bash
-   sudo systemctl daemon-reload
-   sudo systemctl enable trends-api
-   sudo systemctl start trends-api
-   ```
+**Quick Overview:**
 
-### Option 2: PM2
+1. Clone repository to `/opt/trends` on your server
+2. Setup Python virtual environment and install dependencies
+3. Configure `.env` file with your settings
+4. Install systemd service: `sudo cp deployment/trends-api.service /etc/systemd/system/`
+5. Configure Nginx: `sudo cp deployment/nginx.conf /etc/nginx/sites-available/trends-api`
+6. Start service: `sudo systemctl start trends-api`
 
-1. Install PM2: `npm install -g pm2`
-2. Start the app:
-   ```bash
-   pm2 start deployment/ecosystem.config.js
-   ```
-3. Save configuration: `pm2 save && pm2 startup`
-
-### Nginx Reverse Proxy
-
-1. Install Nginx: `sudo apt install nginx`
-2. Copy config: `sudo cp deployment/nginx.conf /etc/nginx/sites-available/trends-api`
-3. Enable site: `sudo ln -s /etc/nginx/sites-available/trends-api /etc/nginx/sites-enabled/`
-4. Test and reload: `sudo nginx -t && sudo systemctl reload nginx`
+**Production URL**: `https://trends.syntax.media/trends/api/trends`
 
 ## Troubleshooting
 
