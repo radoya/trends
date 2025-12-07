@@ -1,0 +1,26 @@
+[Unit]
+Description=PyTrends API Service
+After=network.target
+
+[Service]
+# Change this to your user
+User=www-data
+Group=www-data
+
+# Change this to your project directory
+WorkingDirectory=/opt/trends
+
+# Environment variables
+EnvironmentFile=/opt/trends/.env
+
+# Command to execute
+# Assumes virtual environment is at /opt/trends/venv
+ExecStart=/opt/trends/venv/bin/uvicorn app:app --host 0.0.0.0 --port 8000 --workers 2
+
+# Auto restart
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
+
